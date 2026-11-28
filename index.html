@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منقّي الصوت والفيديو | عزل الموسيقى بالذكاء الاصطناعي</title>
+    <title>منقّي الصوت والفيديو الذكي</title>
+    <link rel="icon" type="image/jpeg" href="/image_c6bfac88.jpg">
+    <link rel="apple-touch-icon" href="/image_c6bfac88.jpg">
     <style>
         * {
             box-sizing: border-box;
@@ -150,8 +152,9 @@
         let selectedFile = null;
 
         mediaInput.addEventListener('change', (e) => {
-            if (e.target.files.length > 0) {
-                selectedFile = e.target.files[0];
+            const files = e.target.files;
+            if (files && files.length > 0) {
+                selectedFile = files.item(0);
                 fileName.textContent = "تم اختيار: " + selectedFile.name;
                 processBtn.disabled = false;
                 resultBox.style.display = 'none';
@@ -172,8 +175,9 @@
                     audio: selectedFile,
                 });
 
-                if (result && result.data && result.data[0]) {
-                    const cleanUrl = result.data[0].url || result.data[0];
+                const outputData = result && result.data ? result.data.at(0) : null;
+                if (outputData) {
+                    const cleanUrl = outputData.url || outputData;
                     audioPlayer.src = cleanUrl;
                     downloadLink.href = cleanUrl;
                     resultBox.style.display = 'block';
@@ -191,5 +195,3 @@
     </script>
 </body>
 </html>
-<link rel="icon" type="image/jpeg" href="https://hf.space">
-<link rel="apple-touch-icon" href="https://hf.space">
