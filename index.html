@@ -3,13 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منقّي الصوت والفيديو الذكي</title>
+    <title>منقّي الصوت الذكي | عزل الموسيقى</title>
     <link rel="icon" type="image/jpeg" href="/image_c6bfac88.jpg">
     <link rel="apple-touch-icon" href="/image_c6bfac88.jpg">
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -31,17 +29,8 @@
             box-shadow: 0 20px 40px rgba(0,0,0,0.4);
             text-align: center;
         }
-        h1 {
-            font-size: 22px;
-            color: #38bdf8;
-            margin: 0 0 10px 0;
-        }
-        p {
-            font-size: 14px;
-            color: #cbd5e1;
-            line-height: 1.6;
-            margin: 0 0 20px 0;
-        }
+        h1 { font-size: 22px; color: #38bdf8; margin: 0 0 10px 0; }
+        p { font-size: 14px; color: #cbd5e1; line-height: 1.6; margin: 0 0 20px 0; }
         .upload-box {
             display: block;
             width: 100%;
@@ -52,22 +41,8 @@
             cursor: pointer;
             margin-bottom: 18px;
         }
-        input[type="file"] {
-            display: none;
-        }
-        .file-label {
-            font-size: 16px;
-            font-weight: bold;
-            color: #e0f2fe;
-            display: block;
-            margin-bottom: 5px;
-        }
-        .file-name {
-            margin-top: 10px;
-            font-size: 13px;
-            color: #4ade80;
-            word-break: break-word;
-        }
+        .file-label { font-size: 16px; font-weight: bold; color: #e0f2fe; display: block; margin-bottom: 5px; }
+        .file-name { margin-top: 10px; font-size: 13px; color: #4ade80; word-break: break-word; }
         .btn {
             background: linear-gradient(90deg, #0284c7, #38bdf8);
             color: white;
@@ -79,16 +54,8 @@
             cursor: pointer;
             width: 100%;
         }
-        .btn:disabled {
-            background: #475569;
-            cursor: not-allowed;
-        }
-        .status {
-            margin-top: 15px;
-            font-size: 14px;
-            color: #fbbf24;
-            line-height: 1.5;
-        }
+        .btn:disabled { background: #475569; cursor: not-allowed; }
+        .status { margin-top: 15px; font-size: 14px; color: #fbbf24; line-height: 1.6; }
         .result-box {
             margin-top: 20px;
             padding: 15px;
@@ -97,10 +64,7 @@
             display: none;
             border: 1px solid #22c55e;
         }
-        audio {
-            width: 100%;
-            margin-top: 10px;
-        }
+        audio { width: 100%; margin-top: 10px; }
         .download-btn {
             display: block;
             width: 100%;
@@ -117,15 +81,15 @@
 </head>
 <body>
     <div class="container">
-        <h1>منقّي الصوت والفيديو الذكي</h1>
-        <p>ارفع أي مقطع صوتي أو فيديو، وسيقوم الذكاء الاصطناعي بعزل كل أنواع الموسيقى والآهات والمؤثرات بدقة الاستوديو مجاناً.</p>
+        <h1>منقّي الصوت الذكي</h1>
+        <p>ارفع أي مقطع صوتي (أو فيديو قصير)، وسيقوم الذكاء الاصطناعي بعزل الموسيقى والآهات بدقة الاستوديو مجاناً.</p>
         
-        <label class="upload-box" for="mediaInput">
-            <span class="file-label">اضغط هنا لاختيار صوت أو فيديو</span>
-            <span style="font-size: 12px; color: #94a3b8;">(MP3, WAV, M4A, MP4, MOV)</span>
+        <div class="upload-box" id="dropZone">
+            <span class="file-label">اضغط هنا لاختيار ملف صوت أو فيديو</span>
+            <span style="font-size: 12px; color: #94a3b8;">(MP3, WAV, M4A, MP4)</span>
             <div class="file-name" id="fileName">لم يتم اختيار ملف بعد</div>
-        </label>
-        <input type="file" id="mediaInput" accept="audio/*,video/*">
+        </div>
+        <input type="file" id="mediaInput" accept="audio/*,video/*" style="display:none;">
         
         <button class="btn" id="processBtn" disabled>ابدأ العزل والتنقية الآن</button>
         
@@ -141,6 +105,7 @@
     <script type="module">
         import { Client } from "https://jsdelivr.net";
 
+        const dropZone = document.getElementById('dropZone');
         const mediaInput = document.getElementById('mediaInput');
         const fileName = document.getElementById('fileName');
         const processBtn = document.getElementById('processBtn');
@@ -150,6 +115,10 @@
         const downloadLink = document.getElementById('downloadLink');
 
         let selectedFile = null;
+
+        dropZone.addEventListener('click', () => {
+            mediaInput.click();
+        });
 
         mediaInput.addEventListener('change', (e) => {
             const files = e.target.files;
@@ -167,7 +136,7 @@
             
             processBtn.disabled = true;
             resultBox.style.display = 'none';
-            statusText.textContent = "جاري الاتصال بسيرفر الذكاء الاصطناعي وعزل الموسيقى والآهات... قد يستغرق دقيقة.";
+            statusText.textContent = "جاري الاتصال بسيرفر الذكاء الاصطناعي وعزل الموسيقى... قد يستغرق دقيقة.";
 
             try {
                 const client = await Client.connect("abidlabs/music-separation");
@@ -187,7 +156,7 @@
                 }
             } catch (error) {
                 console.error(error);
-                statusText.innerHTML = "السيرفر السحابي المجاني مزدحم حالياً. جرب الضغط مرة أخرى بعد ثوانٍ، أو استخدم <a href='https://google.com' target='_blank' style='color:#38bdf8;'>استوديو Google Colab الخاص بك</a> لأقصى جودة فورية.";
+                statusText.innerHTML = "تنبيه: السيرفر المجاني يدعم الملفات الصوتية (MP3/WAV/M4A) وقد يكون مزدحماً حالياً. جرب رفع ملف صوتي قصير، أو استخدم استوديو Google Colab لعزل الفيديوهات الطويلة.";
             } finally {
                 processBtn.disabled = false;
             }
