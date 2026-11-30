@@ -1,213 +1,192 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منقّي الصوت والفيديو الذكي | عزل الموسيقى والآهات</title>
-    <link rel="icon" type="image/jpeg" href="/image_c6bfac88.jpg">
-    <link rel="apple-touch-icon" href="/image_c6bfac88.jpg">
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #f8fafc;
-            margin: 0;
-            padding: 15px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .container {
-            background: rgba(30, 41, 59, 0.95);
-            border: 1px solid #334155;
-            border-radius: 20px;
-            padding: 25px 20px;
-            max-width: 460px;
-            width: 100%;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            text-align: center;
-        }
-        h1 { font-size: 22px; color: #38bdf8; margin: 0 0 10px 0; }
-        p { font-size: 14px; color: #cbd5e1; line-height: 1.6; margin: 0 0 20px 0; }
-        .upload-box {
-            display: block;
-            width: 100%;
-            border: 2px dashed #38bdf8;
-            border-radius: 15px;
-            padding: 25px 15px;
-            background: rgba(15, 23, 42, 0.7);
-            cursor: pointer;
-            margin-bottom: 15px;
-        }
-        input[type="file"] {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            opacity: 0;
-            overflow: hidden;
-        }
-        .file-label { font-size: 16px; font-weight: bold; color: #e0f2fe; display: block; margin-bottom: 5px; }
-        .file-name { margin-top: 10px; font-size: 13px; color: #4ade80; word-break: break-word; }
-        .server-input {
-            width: 100%;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid #475569;
-            background: #0f172a;
-            color: #f8fafc;
-            font-size: 13px;
-            margin-bottom: 15px;
-            text-align: left;
-            direction: ltr;
-        }
-        .btn {
-            background: linear-gradient(90deg, #0284c7, #38bdf8);
-            color: white;
-            border: none;
-            padding: 15px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 12px;
-            cursor: pointer;
-            width: 100%;
-        }
-        .btn:disabled { background: #475569; cursor: not-allowed; }
-        .status { margin-top: 15px; font-size: 14px; color: #fbbf24; line-height: 1.6; }
-        .result-box {
-            margin-top: 20px;
-            padding: 15px;
-            background: #0f172a;
-            border-radius: 15px;
-            display: none;
-            border: 1px solid #22c55e;
-        }
-        audio, video { width: 100%; margin-top: 10px; border-radius: 10px; }
-        .download-btn {
-            display: block;
-            width: 100%;
-            margin-top: 12px;
-            background: #22c55e;
-            color: #0f172a;
-            text-decoration: none;
-            padding: 12px;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 15px;
-        }
-        .download-btn.video-btn {
-            background: #38bdf8;
-            color: #0f172a;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>منقّي الصوت والفيديو الذكي</title>
+  <link rel="icon" type="image/jpeg" href="/image_c6bfac88.jpg">
+  <link rel="apple-touch-icon" href="/image_c6bfac88.jpg">
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:linear-gradient(135deg,#0f172a,#1e293b);color:#f8fafc;margin:0;padding:16px;min-height:100vh;display:flex;align-items:center;justify-content:center}
+    .container{background:rgba(30,41,59,.96);border:1px solid #334155;border-radius:20px;padding:24px 18px;max-width:480px;width:100%;box-shadow:0 20px 40px #0005;text-align:center}
+    h1{font-size:23px;color:#38bdf8;margin:0 0 10px}
+    p{font-size:14px;color:#cbd5e1;line-height:1.8;margin:0 0 18px}
+    .upload-box{display:block;border:2px dashed #38bdf8;border-radius:15px;padding:25px 14px;background:#0f172acc;cursor:pointer;margin-bottom:14px}
+    .file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+    .file-label{font-size:16px;font-weight:700;color:#e0f2fe;display:block;margin-bottom:6px}
+    .file-name{margin-top:10px;font-size:13px;color:#4ade80;word-break:break-word}
+    .server-input{width:100%;padding:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#f8fafc;font-size:13px;margin-bottom:12px;text-align:left;direction:ltr}
+    .hint{font-size:12px;color:#94a3b8;margin:-4px 0 14px;line-height:1.6;text-align:right}
+    .btn{background:linear-gradient(90deg,#0284c7,#38bdf8);color:white;border:0;padding:15px;font-size:16px;font-weight:700;border-radius:12px;cursor:pointer;width:100%}
+    .btn:disabled{background:#475569;cursor:not-allowed}
+    .status{margin-top:15px;font-size:14px;color:#fbbf24;line-height:1.7;overflow-wrap:anywhere}
+    .result-box{margin-top:20px;padding:15px;background:#0f172a;border-radius:15px;display:none;border:1px solid #22c55e;text-align:right}
+    .result-title{color:#4ade80;font-weight:700;margin-bottom:10px;text-align:center}
+    audio,video{width:100%;margin-top:10px;border-radius:10px}
+    .download-btn{display:block;width:100%;margin-top:12px;background:#22c55e;color:#0f172a;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;font-size:15px;text-align:center}
+    .video-btn{background:#38bdf8}
+    .small-note{font-size:12px;color:#94a3b8;margin-top:16px;line-height:1.7}
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>منقّي الصوت والفيديو الذكي</h1>
-        <p>ارفع أي فيديو أو صوت بأي مدة، وسيعزل الذكاء الاصطناعي كل أنواع الموسيقى والآهات ويمنحك الصوت صافي لوحده أو مدموجاً بالفيديو.</p>
-        
-        <label class="upload-box" for="mediaInput">
-            <span class="file-label">اضغط هنا لاختيار فيديو أو صوت (أي مدة)</span>
-            <span style="font-size: 12px; color: #94a3b8;">(MP4, MOV, MKV, MP3, WAV, M4A)</span>
-            <div class="file-name" id="fileName">لم يتم اختيار ملف بعد</div>
-        </label>
-        <input type="file" id="mediaInput" accept="video/*,audio/*">
+  <main class="container">
+    <h1>منقّي الصوت والفيديو الذكي</h1>
+    <p>ارفعي ملف صوت أو فيديو لتجربة إزالة الموسيقى مع الحفاظ على الكلام قدر الإمكان. النتيجة تعتمد على نموذج المعالجة وجودة الملف.</p>
 
-        <input type="text" id="colabUrl" class="server-input" placeholder="اختياري: الصقي رابط محرك Colab السريع للفيديوهات الطويلة">
-        
-        <button class="btn" id="processBtn" disabled>ابدأ العزل والتنقية الآن</button>
-        
-        <div class="status" id="statusText"></div>
-        
-        <div class="result-box" id="resultBox">
-            <div style="color: #4ade80; font-weight: bold; margin-bottom: 10px;">تم العزل بنجاح! اختاري التحميل المناسب:</div>
-            <audio id="audioPlayer" controls></audio>
-            <a id="downloadAudio" class="download-btn" download="pure_audio_no_music.wav">1. تحميل الصوت الصافي لوحده</a>
-            <a id="downloadVideo" class="download-btn video-btn" style="display:none;" download="pure_video_no_music.mp4">2. تحميل الفيديو كامل بالصوت المنقى</a>
-        </div>
-    </div>
+    <label class="upload-box" for="mediaInput">
+      <span class="file-label">اضغطي هنا لاختيار صوت أو فيديو</span>
+      <span style="font-size:12px;color:#94a3b8">(MP4, MOV, MKV, MP3, WAV, M4A وغيرها)</span>
+      <div class="file-name" id="fileName">لم يتم اختيار ملف بعد</div>
+    </label>
+    <input class="file-input" type="file" id="mediaInput" accept="audio/*,video/*">
 
-    <script type="module">
-        import { Client } from "https://jsdelivr.net";
+    <input type="url" id="serverUrl" class="server-input" placeholder="رابط محرك Gradio الخاص بكِ (اختياري)">
+    <div class="hint">الصقي هنا رابط Gradio Live لمحركك الخاص إذا كان يعمل. الرابط المؤقت يتوقف عند إغلاق جلسة Colab.</div>
 
-        const mediaInput = document.getElementById('mediaInput');
-        const fileName = document.getElementById('fileName');
-        const colabUrlInput = document.getElementById('colabUrl');
-        const processBtn = document.getElementById('processBtn');
-        const statusText = document.getElementById('statusText');
-        const resultBox = document.getElementById('resultBox');
-        const audioPlayer = document.getElementById('audioPlayer');
-        const downloadAudio = document.getElementById('downloadAudio');
-        const downloadVideo = document.getElementById('downloadVideo');
+    <button class="btn" id="processBtn" disabled>ابدئي العزل والتنقية</button>
+    <div class="status" id="statusText" role="status" aria-live="polite"></div>
 
-        let selectedFile = null;
+    <section class="result-box" id="resultBox">
+      <div class="result-title">وصلت نتيجة من المحرك</div>
+      <div id="audioSection">
+        <div>الصوت الناتج</div>
+        <audio id="audioPlayer" controls></audio>
+        <a id="downloadAudio" class="download-btn" download="clean_audio.wav">تحميل الصوت الناتج</a>
+      </div>
+      <div id="videoSection" style="display:none;margin-top:14px">
+        <div>الفيديو الناتج</div>
+        <video id="videoPlayer" controls playsinline></video>
+        <a id="downloadVideo" class="download-btn video-btn" download="clean_video.mp4">تحميل الفيديو الناتج</a>
+      </div>
+    </section>
 
-        mediaInput.addEventListener('change', (e) => {
-            const files = e.target.files;
-            if (files && files.length > 0) {
-                selectedFile = files.item(0);
-                fileName.textContent = "تم اختيار: " + selectedFile.name;
-                processBtn.disabled = false;
-                resultBox.style.display = 'none';
-                statusText.textContent = "";
-            }
-        });
+    <div class="small-note">ملاحظة: رفع الملفات الطويلة ومعالجتها يعتمد على حدود وسرعة السيرفر. لا تغلقي صفحة المعالجة حتى تظهر النتيجة.</div>
+  </main>
 
-        processBtn.addEventListener('click', async () => {
-            if (!selectedFile) return;
-            
-            processBtn.disabled = true;
-            resultBox.style.display = 'none';
-            downloadVideo.style.display = 'none';
-            
-            const customServer = colabUrlInput.value.trim();
+  <script type="module">
+    import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
 
-            try {
-                if (customServer) {
-                    statusText.textContent = "جاري المعالجة على محرك الذكاء الاصطناعي الخاص بكِ (عزل الموسيقى والآهات ودمج الفيديو)...";
-                    const client = await Client.connect(customServer);
-                    const result = await client.predict("/predict", {
-                        media_file: selectedFile,
-                    });
-                    const audioOut = result.data.at(0);
-                    const videoOut = result.data.at(1);
-                    if (audioOut) {
-                        const aUrl = audioOut.url || audioOut;
-                        audioPlayer.src = aUrl;
-                        downloadAudio.href = aUrl;
-                    }
-                    if (videoOut) {
-                        const vUrl = videoOut.url || videoOut;
-                        downloadVideo.href = vUrl;
-                        downloadVideo.style.display = 'block';
-                    }
-                    resultBox.style.display = 'block';
-                    statusText.textContent = "";
-                } else {
-                    statusText.textContent = "جاري المعالجة على السيرفر المجاني العام (للفيديوهات الطويلة والدمج، شغّلي كود Colab والصقي رابطه في الخانة أعلاه)...";
-                    const client = await Client.connect("abidlabs/music-separation");
-                    const result = await client.predict("/predict", {
-                        audio: selectedFile,
-                    });
-                    const outputData = result && result.data ? result.data.at(0) : null;
-                    if (outputData) {
-                        const cleanUrl = outputData.url || outputData;
-                        audioPlayer.src = cleanUrl;
-                        downloadAudio.href = cleanUrl;
-                        resultBox.style.display = 'block';
-                        statusText.textContent = "";
-                    } else {
-                        throw new Error("لم يتم استلام الصوت");
-                    }
-                }
-            } catch (error) {
-                console.error(error);
-                statusText.innerHTML = "تنبيه: للملفات الطويلة ودمج الفيديو بالصوت المنقى، يرجى تشغيل كود <b>Google Colab</b> الخاص بكِ ولصق الرابط العام (gradio.live) في الخانة أعلاه.";
-            } finally {
-                processBtn.disabled = false;
-            }
-        });
-    </script>
+    const mediaInput = document.getElementById("mediaInput");
+    const fileName = document.getElementById("fileName");
+    const serverUrlInput = document.getElementById("serverUrl");
+    const processBtn = document.getElementById("processBtn");
+    const statusText = document.getElementById("statusText");
+    const resultBox = document.getElementById("resultBox");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const videoPlayer = document.getElementById("videoPlayer");
+    const downloadAudio = document.getElementById("downloadAudio");
+    const downloadVideo = document.getElementById("downloadVideo");
+    const videoSection = document.getElementById("videoSection");
+    let selectedFile = null;
+
+    function setStatus(message, isError = false) {
+      statusText.textContent = message;
+      statusText.style.color = isError ? "#fca5a5" : "#fbbf24";
+    }
+
+    function getFileUrl(value) {
+      if (!value) return null;
+      if (typeof value === "string") return value;
+      if (typeof value === "object") {
+        if (value.url) return value.url;
+        if (value.path && /^https?:\/\//i.test(value.path)) return value.path;
+      }
+      return null;
+    }
+
+    function getFileName(value, fallback) {
+      if (value && typeof value === "object") {
+        return value.orig_name || value.name || fallback;
+      }
+      return fallback;
+    }
+
+    mediaInput.addEventListener("change", () => {
+      selectedFile = mediaInput.files && mediaInput.files[0] ? mediaInput.files[0] : null;
+      fileName.textContent = selectedFile ? "تم اختيار: " + selectedFile.name : "لم يتم اختيار ملف بعد";
+      processBtn.disabled = !selectedFile;
+      resultBox.style.display = "none";
+      setStatus("");
+      audioPlayer.removeAttribute("src");
+      videoPlayer.removeAttribute("src");
+    });
+
+    processBtn.addEventListener("click", async () => {
+      if (!selectedFile) {
+        setStatus("اختاري ملفًا أولًا.", true);
+        return;
+      }
+
+      processBtn.disabled = true;
+      resultBox.style.display = "none";
+      videoSection.style.display = "none";
+      audioPlayer.removeAttribute("src");
+      videoPlayer.removeAttribute("src");
+
+      const customServer = serverUrlInput.value.trim();
+      const isVideo = selectedFile.type.startsWith("video/") ||
+        /\.(mp4|mov|mkv|avi|webm)$/i.test(selectedFile.name);
+
+      try {
+        let client;
+        let result;
+
+        if (customServer) {
+          setStatus("جاري الاتصال بمحركك الخاص… انتظري حتى تنتهي المعالجة.");
+          client = await Client.connect(customServer);
+          result = await client.predict("/predict", { media_file: selectedFile });
+        } else {
+          setStatus("جاري الاتصال بالمحرك العام… قد يكون متوقفًا أو مزدحمًا.");
+          client = await Client.connect("abidlabs/music-separation");
+          result = await client.predict("/predict", { audio: selectedFile });
+        }
+
+        if (!result || !Array.isArray(result.data) || result.data.length === 0) {
+          throw new Error("المحرك لم يُرجع نتيجة قابلة للعرض.");
+        }
+
+        const audioOutput = result.data[0];
+        const audioUrl = getFileUrl(audioOutput);
+
+        if (!audioUrl) {
+          throw new Error("استلمنا ردًا من المحرك، لكن لم يصل رابط ملف الصوت. قد يكون شكل مخرجات المحرك مختلفًا.");
+        }
+
+        audioPlayer.src = audioUrl;
+        downloadAudio.href = audioUrl;
+        downloadAudio.download = getFileName(audioOutput, "clean_audio.wav");
+
+        // The custom Gradio backend in the user's notebook returns audio as output 1 and video as output 2.
+        if (customServer && result.data.length > 1) {
+          const videoOutput = result.data[1];
+          const videoUrl = getFileUrl(videoOutput);
+          if (videoUrl) {
+            videoPlayer.src = videoUrl;
+            downloadVideo.href = videoUrl;
+            downloadVideo.download = getFileName(videoOutput, "clean_video.mp4");
+            videoSection.style.display = "block";
+          }
+        }
+
+        resultBox.style.display = "block";
+        setStatus(isVideo && !videoSection.style.display.includes("block")
+          ? "تم استلام الصوت. هذا المحرك أعاد صوتًا فقط ولم يُرجع فيديو."
+          : "تم استلام النتيجة. استمعي إليها قبل التحميل.");
+      } catch (error) {
+        console.error(error);
+        const message = error && error.message ? error.message : String(error);
+        if (!customServer) {
+          setStatus("المحرك العام غير متاح الآن أو تعذّر الاتصال به. جرّبي رابط محرك Gradio الخاص بكِ في الخانة أعلاه. تفاصيل الخطأ: " + message, true);
+        } else {
+          setStatus("تعذّرت المعالجة من محركك الخاص. تأكدي أن رابط Gradio Live ما زال يعمل وأنه يستقبل ملفًا باسم media_file ويُرجع الصوت أولًا والفيديو ثانيًا. تفاصيل الخطأ: " + message, true);
+        }
+      } finally {
+        processBtn.disabled = !selectedFile;
+      }
+    });
+  </script>
 </body>
 </html>
+
